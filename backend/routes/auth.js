@@ -34,6 +34,7 @@ router.post('/register', [
       user: { id: user._id, name: user.name, email: user.email, avatar: user.avatar },
     });
   } catch (err) {
+    console.error('Register error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 });
@@ -68,6 +69,7 @@ router.post('/login', [
       user: { id: user._id, name: user.name, email: user.email, avatar: user.avatar },
     });
   } catch (err) {
+    console.error('Login error:', err.message);
     res.status(500).json({ error: 'Server error' });
   }
 });
